@@ -38,9 +38,9 @@ npm run client
 1. In the Supabase project, open **Connect** and choose **Session pooler**. Copy the PostgreSQL URI, replace the password placeholder with the URL-encoded database password, and add `?sslmode=verify-full` if the URI has no query string.
 2. Create a Render Blueprint from the GitHub repository. The included `render.yaml` creates one web service. Enter the Supabase URI as the private `DATABASE_URL` when Render prompts for it.
 3. Open the Render HTTPS URL once the service is live. Express serves the built frontend and `/api` from that same origin. The production server initializes the tables and enables Secure session cookies.
-4. To load the fictional demo readings, set the same database URI in your local, gitignored `.env` and run `npm run seed` once.
+4. To load the fictional demo readings, set the same database URI in your local, gitignored `.env` and run `NODE_EXTRA_CA_CERTS=server/supabase-ca.crt npm run seed` once.
 
-The Supabase Data API can remain disabled. Sweety connects through PostgreSQL, and the schema enables row-level security for the app tables. Use the database owner credential for the included schema setup. Keep the database URI in private environment settings.
+The Render Blueprint includes the public Supabase CA certificate so Node can verify the pooler certificate and hostname. The Supabase Data API can remain disabled. Sweety connects through PostgreSQL, and the schema enables row-level security for the app tables. Use the database owner credential for the included schema setup. Keep the database URI in private environment settings.
 
 ## Run tests
 

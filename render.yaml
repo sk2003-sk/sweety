@@ -11,5 +11,7 @@ services:
         value: 22
       - key: NODE_ENV
         value: production
+      - key: NODE_EXTRA_CA_CERTS
+        value: server/supabase-ca.crt
       - key: DATABASE_URL
         sync: false
