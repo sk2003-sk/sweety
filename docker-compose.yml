@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: sweety
+      POSTGRES_PASSWORD: sweety
+      POSTGRES_DB: sweety
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sweety-data:/var/lib/postgresql/data
+volumes:
+  sweety-data:
