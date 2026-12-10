@@ -19,3 +19,7 @@ CREATE TABLE IF NOT EXISTS readings (
   value smallint NOT NULL CHECK (value BETWEEN 40 AND 600),
   CONSTRAINT one_reading_per_slot UNIQUE (user_id, reading_date, slot)
 );
+
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE readings ENABLE ROW LEVEL SECURITY;

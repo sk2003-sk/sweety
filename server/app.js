@@ -66,6 +66,11 @@ export function createApp(db, { currentDate = today, secureCookies = process.env
     next();
   });
 
+  api.get('/health', async (_req, res) => {
+    await db.query('SELECT 1');
+    res.json({ status: 'ok' });
+  });
+
   api.post('/auth/register', async (req, res) => {
     const { email, password } = credentials(req.body);
     const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
